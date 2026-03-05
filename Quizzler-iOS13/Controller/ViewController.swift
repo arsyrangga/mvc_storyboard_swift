@@ -11,8 +11,11 @@ import UIKit
 class ViewController: UIViewController {
     @IBOutlet weak var questionLabel: UILabel!
     @IBOutlet weak var progressBar: UIProgressView!
-    @IBOutlet weak var btnTrue: UIButton!
-    @IBOutlet weak var btnFalse: UIButton!
+    @IBOutlet weak var quizScore: UILabel!
+    
+    @IBOutlet weak var answerOne: UIButton!
+    @IBOutlet weak var answerTwo: UIButton!
+    @IBOutlet weak var answerThree: UIButton!
     
     var quizBrain = QuizBrain()
     
@@ -22,10 +25,12 @@ class ViewController: UIViewController {
         updateUI()
         
     }
-    
-    @IBAction func answerButton(_ sender: UIButton) {
+
+
+
+    @IBAction func AnswerButton(_ sender: UIButton) {
         let userAnswer = sender.currentTitle!
-        let userGotRight = quizBrain.checkAnswer(userAnswer)
+    let userGotRight = quizBrain.checkAnswer(userAnswer)
         
         if userGotRight {
             sender.backgroundColor = UIColor.green
@@ -39,11 +44,17 @@ class ViewController: UIViewController {
     }
     
     @objc func updateUI (){
+        answerOne.setTitle(quizBrain.getAnswerText(1), for: .normal)
+        answerTwo.setTitle(quizBrain.getAnswerText(2), for: .normal)
+        answerThree.setTitle(quizBrain.getAnswerText(3), for: .normal)
         questionLabel.text = quizBrain.getQuestionText()
         progressBar.progress = quizBrain.getProgress()
         
-        btnTrue.backgroundColor = .clear
-        btnFalse.backgroundColor = .clear
+        answerOne.backgroundColor = .clear
+        answerTwo.backgroundColor = .clear
+        answerThree.backgroundColor = .clear
+        
+        quizScore.text = "Score: \(quizBrain.getScore())"
         
     }
     
